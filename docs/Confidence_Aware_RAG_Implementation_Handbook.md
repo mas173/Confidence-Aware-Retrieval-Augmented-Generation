@@ -23,6 +23,7 @@
 This handbook turns the project SRS into an implementation sequence. Follow the phases in order. Do not begin by building the dashboard or tuning confidence weights. First establish a reproducible dataset and a working retrieval baseline; then add the research contribution.
 
 > **Important:** The guide specifies a buildable starting design. It does not claim that any model, threshold, metric or research improvement has already been validated. Run the experiments and report the measured results.
+> **Important:** The guide specifies a buildable starting design. It does not claim that any model, threshold, metric or research improvement has already been validated. Run the experiments and report the measured results.
 
 ### What you should have at the end
 
