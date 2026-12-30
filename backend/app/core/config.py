@@ -32,3 +32,28 @@ CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP", 300))
 
 # Chunker version
 CHUNKER_VERSION = "character_v1"
+
+# Artifact directories
+ARTIFACTS_DIR = BASE_DIR / "artifacts"
+INDEXES_DIR = ARTIFACTS_DIR / "indexes"
+EMBEDDINGS_DIR = ARTIFACTS_DIR / "embeddings"
+MODELS_DIR = ARTIFACTS_DIR / "models"
+
+for _directory in (INDEXES_DIR, EMBEDDINGS_DIR, MODELS_DIR):
+    _directory.mkdir(parents=True, exist_ok=True)
+
+# Embedding configuration
+EMBEDDING_MODEL = os.getenv(
+    "EMBEDDING_MODEL",
+    "sentence-transformers/all-MiniLM-L6-v2"
+)
+EMBEDDING_REVISION = os.getenv("EMBEDDING_REVISION") or None
+EMBEDDING_BATCH_SIZE = int(os.getenv("EMBEDDING_BATCH_SIZE", 32))
+NORMALIZE_EMBEDDINGS = os.getenv(
+    "NORMALIZE_EMBEDDINGS",
+    "true"
+).strip().lower() in {"1", "true", "yes"}
+
+# Vector store / FAISS configuration
+FAISS_INDEX_TYPE = os.getenv("FAISS_INDEX_TYPE", "IndexFlatIP")
+DEFAULT_INDEX_NAME = os.getenv("DEFAULT_INDEX_NAME", "main")
