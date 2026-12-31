@@ -1,4 +1,4 @@
-# Function & Code Reference (Phases 0–9)
+# Function & Code Reference (Phases 0–10)
 
 Beginner-friendly guides explaining every module, import, class, function, parameter, return value, and line of code completed so far.
 
@@ -16,6 +16,7 @@ Beginner-friendly guides explaining every module, import, class, function, param
 | **Phase 7** | [phase_7_threshold_rag.md](phase_7_threshold_rag.md) | How `ThresholdRAG` (E2) applies a fixed cosine similarity gate and how threshold grid tuning selects a cutoff on validation data. |
 | **Phase 8** | [phase_8_confidence_engine.md](phase_8_confidence_engine.md) | How the five indicators (`S`, `R`, `A`, `C`, `Q`) and `ConfidenceEngine` score evidence reliability with duplicate collapse, contradiction checks, and explanations. |
 | **Phase 9** | [phase_9_adaptive_retrieval.md](phase_9_adaptive_retrieval.md) | How `AdaptiveController` performs bounded retrieval expansion, enforces safeguard checks, abstains safely, and powers E3 `ConfidenceAwareRAG`. |
+| **Phase 10** | [phase_10_grounding_and_citations.md](phase_10_grounding_and_citations.md) | How citation auditing verifies source traceability and how claim-level support evaluation measures `Answer Support Rate`. |
 
 ## Quick Beginner Glossary
 
@@ -36,3 +37,4 @@ Beginner-friendly guides explaining every module, import, class, function, param
 - **Jaccard Overlap**: A similarity ratio between two sets: shared items divided by total unique items (`|A ∩ B| / |A ∪ B|`).
 - **Composite Confidence Indicator**: A weighted score in `[0, 1]` summarizing evidence quality — *not* automatically a calibrated probability until fitted on labeled validation data.
 - **Bounded Adaptive Retrieval**: Expanding `top_k` only up to hard caps (`max_k`, `max_rounds`) with duplicate detection so the search loop can never run forever.
+- **Answer Support Rate**: Fraction of factual claims inside a generated answer that are actually supported by its cited evidence passages.
