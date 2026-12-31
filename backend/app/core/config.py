@@ -60,6 +60,9 @@ DEFAULT_INDEX_NAME = os.getenv("DEFAULT_INDEX_NAME", "main")
 
 # Retrieval & generation configuration
 INITIAL_TOP_K = int(os.getenv("INITIAL_TOP_K", 5))
+MAX_TOP_K = int(os.getenv("MAX_TOP_K", 20))
+MAX_RETRIEVAL_ROUNDS = int(os.getenv("MAX_RETRIEVAL_ROUNDS", 3))
+RETRIEVAL_STEP = int(os.getenv("RETRIEVAL_STEP", 5))
 SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.55))
 CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", 0.65))
 # Starting equal weights for (S, R, A, C, Q); tune on validation data only.

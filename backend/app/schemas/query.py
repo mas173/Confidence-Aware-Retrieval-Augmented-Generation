@@ -1,6 +1,7 @@
 from typing import Any
 from pydantic import BaseModel, Field
 
+from backend.app.schemas.confidence import ConfidenceResult
 from backend.app.schemas.retrieval import Evidence
 
 
@@ -53,5 +54,8 @@ class QueryResult(BaseModel):
     prompt_version: str | None = None
     model_name: str | None = None
     retrieval_rounds: int = Field(default=1, ge=0)
+    confidence: ConfidenceResult | None = None
+    evidence_status: str | None = None
+    abstention_reason: str | None = None
     timings_ms: TimingsMs
     metadata: dict[str, Any] = Field(default_factory=dict)
