@@ -57,3 +57,11 @@ NORMALIZE_EMBEDDINGS = os.getenv(
 # Vector store / FAISS configuration
 FAISS_INDEX_TYPE = os.getenv("FAISS_INDEX_TYPE", "IndexFlatIP")
 DEFAULT_INDEX_NAME = os.getenv("DEFAULT_INDEX_NAME", "main")
+
+# Retrieval & generation configuration
+INITIAL_TOP_K = int(os.getenv("INITIAL_TOP_K", 5))
+SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.55))
+LLM_MODEL = os.getenv("LLM_MODEL", "google/flan-t5-small")
+LLM_TASK = os.getenv("LLM_TASK", "text2text-generation")
+LLM_MAX_NEW_TOKENS = int(os.getenv("LLM_MAX_NEW_TOKENS", 256))
+LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", 0.0))
