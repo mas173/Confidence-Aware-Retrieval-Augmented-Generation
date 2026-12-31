@@ -71,3 +71,12 @@ LLM_MODEL = os.getenv("LLM_MODEL", "google/flan-t5-small")
 LLM_TASK = os.getenv("LLM_TASK", "text2text-generation")
 LLM_MAX_NEW_TOKENS = int(os.getenv("LLM_MAX_NEW_TOKENS", 256))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", 0.0))
+
+# Experiment directories
+EXPERIMENTS_DIR = BASE_DIR / "experiments"
+EXPERIMENTS_CONFIGS_DIR = EXPERIMENTS_DIR / "configs"
+EXPERIMENTS_RUNS_DIR = EXPERIMENTS_DIR / "runs"
+EXPERIMENTS_REPORTS_DIR = EXPERIMENTS_DIR / "reports"
+
+for _exp_dir in (EXPERIMENTS_CONFIGS_DIR, EXPERIMENTS_RUNS_DIR, EXPERIMENTS_REPORTS_DIR):
+    _exp_dir.mkdir(parents=True, exist_ok=True)

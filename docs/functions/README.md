@@ -1,4 +1,4 @@
-# Function & Code Reference (Phases 0–10)
+# Function & Code Reference (Phases 0–11)
 
 Beginner-friendly guides explaining every module, import, class, function, parameter, return value, and line of code completed so far.
 
@@ -17,6 +17,7 @@ Beginner-friendly guides explaining every module, import, class, function, param
 | **Phase 8** | [phase_8_confidence_engine.md](phase_8_confidence_engine.md) | How the five indicators (`S`, `R`, `A`, `C`, `Q`) and `ConfidenceEngine` score evidence reliability with duplicate collapse, contradiction checks, and explanations. |
 | **Phase 9** | [phase_9_adaptive_retrieval.md](phase_9_adaptive_retrieval.md) | How `AdaptiveController` performs bounded retrieval expansion, enforces safeguard checks, abstains safely, and powers E3 `ConfidenceAwareRAG`. |
 | **Phase 10** | [phase_10_grounding_and_citations.md](phase_10_grounding_and_citations.md) | How citation auditing verifies source traceability and how claim-level support evaluation measures `Answer Support Rate`. |
+| **Phase 11** | [phase_11_evaluation_and_calibration.md](phase_11_evaluation_and_calibration.md) | How the shared evaluation harness, QA metrics (`EM`/`F1`), calibration (`ECE`/`Brier`, Platt/isotonic), ablations, and statistical tests work. |
 
 ## Quick Beginner Glossary
 
@@ -38,3 +39,5 @@ Beginner-friendly guides explaining every module, import, class, function, param
 - **Composite Confidence Indicator**: A weighted score in `[0, 1]` summarizing evidence quality — *not* automatically a calibrated probability until fitted on labeled validation data.
 - **Bounded Adaptive Retrieval**: Expanding `top_k` only up to hard caps (`max_k`, `max_rounds`) with duplicate detection so the search loop can never run forever.
 - **Answer Support Rate**: Fraction of factual claims inside a generated answer that are actually supported by its cited evidence passages.
+- **Selective Risk**: Error rate measured *only* on the questions the system actually chose to answer (excluding abstentions).
+- **ECE & Brier Score**: Calibration metrics checking whether predicted *probabilities* match real-world accuracy frequencies.
