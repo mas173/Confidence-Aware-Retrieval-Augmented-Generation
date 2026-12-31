@@ -1,4 +1,4 @@
-# Function & Code Reference (Phases 0–11)
+# Function & Code Reference (Phases 0–12)
 
 Beginner-friendly guides explaining every module, import, class, function, parameter, return value, and line of code completed so far.
 
@@ -18,6 +18,7 @@ Beginner-friendly guides explaining every module, import, class, function, param
 | **Phase 9** | [phase_9_adaptive_retrieval.md](phase_9_adaptive_retrieval.md) | How `AdaptiveController` performs bounded retrieval expansion, enforces safeguard checks, abstains safely, and powers E3 `ConfidenceAwareRAG`. |
 | **Phase 10** | [phase_10_grounding_and_citations.md](phase_10_grounding_and_citations.md) | How citation auditing verifies source traceability and how claim-level support evaluation measures `Answer Support Rate`. |
 | **Phase 11** | [phase_11_evaluation_and_calibration.md](phase_11_evaluation_and_calibration.md) | How the shared evaluation harness, QA metrics (`EM`/`F1`), calibration (`ECE`/`Brier`, Platt/isotonic), ablations, and statistical tests work. |
+| **Phase 12** | [phase_12_fastapi_backend.md](phase_12_fastapi_backend.md) | How SQLite persistence, shared `AppState`, CORS, logging, and all 9 FastAPI SRS endpoints tie the entire backend together. |
 
 ## Quick Beginner Glossary
 
@@ -41,3 +42,5 @@ Beginner-friendly guides explaining every module, import, class, function, param
 - **Answer Support Rate**: Fraction of factual claims inside a generated answer that are actually supported by its cited evidence passages.
 - **Selective Risk**: Error rate measured *only* on the questions the system actually chose to answer (excluding abstentions).
 - **ECE & Brier Score**: Calibration metrics checking whether predicted *probabilities* match real-world accuracy frequencies.
+- **CORS**: Browser security rule allowing the React app (`localhost:5173`) to send requests to the FastAPI backend (`localhost:8000`).
+- **Dependency Injection (`Depends`)**: Passing shared objects (like `AppState`) into route functions automatically so production and tests stay cleanly decoupled.

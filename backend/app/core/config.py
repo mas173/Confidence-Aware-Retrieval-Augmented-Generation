@@ -80,3 +80,17 @@ EXPERIMENTS_REPORTS_DIR = EXPERIMENTS_DIR / "reports"
 
 for _exp_dir in (EXPERIMENTS_CONFIGS_DIR, EXPERIMENTS_RUNS_DIR, EXPERIMENTS_REPORTS_DIR):
     _exp_dir.mkdir(parents=True, exist_ok=True)
+
+# Persistence & API configuration
+DB_PATH = Path(os.getenv("DB_PATH", str(ARTIFACTS_DIR / "metadata.db")))
+LOG_LEVEL = os.getenv("LOG_LEVEL", "INFO")
+LOG_QUERIES = os.getenv("LOG_QUERIES", "true").strip().lower() in {"1", "true", "yes"}
+QUERY_LOG_RETENTION_DAYS = int(os.getenv("QUERY_LOG_RETENTION_DAYS", 30))
+CORS_ORIGINS = [
+    origin.strip()
+    for origin in os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://127.0.0.1:5173",
+    ).split(",")
+    if origin.strip()
+]
