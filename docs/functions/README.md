@@ -1,4 +1,4 @@
-# Function & Code Reference (Phases 0–4)
+# Function & Code Reference (Phases 0–7)
 
 Beginner-friendly guides explaining every module, import, class, function, parameter, return value, and line of code completed so far.
 
@@ -11,6 +11,9 @@ Beginner-friendly guides explaining every module, import, class, function, param
 | **Phase 2** | [phase_2_datasets_and_normalization.md](phase_2_datasets_and_normalization.md) | How SQuAD 2.0 and NQ-Open are standardized into `QuestionRecord`, validated, exported to JSONL, and summarized. |
 | **Phase 3** | [phase_3_ingestion_and_chunking.md](phase_3_ingestion_and_chunking.md) | How uploaded PDF/TXT files are validated, extracted, cleaned, chunked, deduplicated, saved safely, and served via FastAPI. |
 | **Phase 4** | [phase_4_embeddings_and_faiss.md](phase_4_embeddings_and_faiss.md) | How chunks become normalized 384-dim vectors, get cached, indexed in FAISS, searched, saved/loaded, and deleted cleanly. |
+| **Phase 5** | [phase_5_semantic_retrieval.md](phase_5_semantic_retrieval.md) | How `SemanticRetriever` returns standardized `Evidence` objects and how `Recall@K`, `Precision@K`, and `MRR` evaluate retrieval quality. |
+| **Phase 6** | [phase_6_traditional_rag.md](phase_6_traditional_rag.md) | How `HuggingFaceGenerator` builds grounded prompts, validates `[E#]` citations, and powers the E1 `TraditionalRAG` baseline. |
+| **Phase 7** | [phase_7_threshold_rag.md](phase_7_threshold_rag.md) | How `ThresholdRAG` (E2) applies a fixed cosine similarity gate and how threshold grid tuning selects a cutoff on validation data. |
 
 ## Quick Beginner Glossary
 
@@ -22,3 +25,9 @@ Beginner-friendly guides explaining every module, import, class, function, param
 - **L2 Normalization**: Scaling a vector so its length equals `1.0`, making inner product equal cosine similarity.
 - **FAISS**: A fast library for storing vectors and finding the closest matches to a query vector.
 - **Lazy Loading**: Waiting to load a heavy AI model into RAM until the first time it is actually needed.
+- **Recall@K**: Fraction of all known relevant passages that appeared inside the top `K` results.
+- **Precision@K**: Fraction of the top `K` returned slots that were actually relevant.
+- **MRR (Mean Reciprocal Rank)**: Average of `1 / rank` of the first relevant result across queries (higher means relevant passages rank nearer the top).
+- **Abstract Base Class (`ABC`)**: A blueprint class that cannot be used directly, forcing subclasses (like `TraditionalRAG` or `HuggingFaceGenerator`) to implement a consistent method name and signature.
+- **Abstention**: Choosing to say *"the available evidence is insufficient"* instead of guessing an unsupported answer.
+- **Similarity Threshold Gate**: A fixed cutoff rule keeping only passages with `score >= threshold` before calling the LLM.
