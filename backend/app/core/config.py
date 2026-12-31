@@ -61,6 +61,9 @@ DEFAULT_INDEX_NAME = os.getenv("DEFAULT_INDEX_NAME", "main")
 # Retrieval & generation configuration
 INITIAL_TOP_K = int(os.getenv("INITIAL_TOP_K", 5))
 SIMILARITY_THRESHOLD = float(os.getenv("SIMILARITY_THRESHOLD", 0.55))
+CONFIDENCE_THRESHOLD = float(os.getenv("CONFIDENCE_THRESHOLD", 0.65))
+# Starting equal weights for (S, R, A, C, Q); tune on validation data only.
+CONFIDENCE_WEIGHTS = (0.2, 0.2, 0.2, 0.2, 0.2)
 LLM_MODEL = os.getenv("LLM_MODEL", "google/flan-t5-small")
 LLM_TASK = os.getenv("LLM_TASK", "text2text-generation")
 LLM_MAX_NEW_TOKENS = int(os.getenv("LLM_MAX_NEW_TOKENS", 256))

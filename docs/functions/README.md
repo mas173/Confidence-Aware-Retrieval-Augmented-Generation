@@ -1,4 +1,4 @@
-# Function & Code Reference (Phases 0–7)
+# Function & Code Reference (Phases 0–8)
 
 Beginner-friendly guides explaining every module, import, class, function, parameter, return value, and line of code completed so far.
 
@@ -14,6 +14,7 @@ Beginner-friendly guides explaining every module, import, class, function, param
 | **Phase 5** | [phase_5_semantic_retrieval.md](phase_5_semantic_retrieval.md) | How `SemanticRetriever` returns standardized `Evidence` objects and how `Recall@K`, `Precision@K`, and `MRR` evaluate retrieval quality. |
 | **Phase 6** | [phase_6_traditional_rag.md](phase_6_traditional_rag.md) | How `HuggingFaceGenerator` builds grounded prompts, validates `[E#]` citations, and powers the E1 `TraditionalRAG` baseline. |
 | **Phase 7** | [phase_7_threshold_rag.md](phase_7_threshold_rag.md) | How `ThresholdRAG` (E2) applies a fixed cosine similarity gate and how threshold grid tuning selects a cutoff on validation data. |
+| **Phase 8** | [phase_8_confidence_engine.md](phase_8_confidence_engine.md) | How the five indicators (`S`, `R`, `A`, `C`, `Q`) and `ConfidenceEngine` score evidence reliability with duplicate collapse, contradiction checks, and explanations. |
 
 ## Quick Beginner Glossary
 
@@ -31,3 +32,5 @@ Beginner-friendly guides explaining every module, import, class, function, param
 - **Abstract Base Class (`ABC`)**: A blueprint class that cannot be used directly, forcing subclasses (like `TraditionalRAG` or `HuggingFaceGenerator`) to implement a consistent method name and signature.
 - **Abstention**: Choosing to say *"the available evidence is insufficient"* instead of guessing an unsupported answer.
 - **Similarity Threshold Gate**: A fixed cutoff rule keeping only passages with `score >= threshold` before calling the LLM.
+- **Jaccard Overlap**: A similarity ratio between two sets: shared items divided by total unique items (`|A ∩ B| / |A ∪ B|`).
+- **Composite Confidence Indicator**: A weighted score in `[0, 1]` summarizing evidence quality — *not* automatically a calibrated probability until fitted on labeled validation data.
